@@ -1,0 +1,324 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Mohamed Ahmed — Portfolio</title>
+  <style>
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+    body { font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; background: #f9f9f7; color: #1a1a1a; direction: ltr; }
+
+    /* NAV */
+    nav {
+      background: #ffffff;
+      border-bottom: 1px solid #e8e8e4;
+      padding: 0 2rem;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      height: 56px;
+      position: sticky;
+      top: 0;
+      z-index: 100;
+    }
+    .logo { font-size: 18px; font-weight: 600; color: #1a1a1a; }
+    .logo span { color: #1D9E75; }
+    .nav-links { display: flex; gap: 24px; list-style: none; }
+    .nav-links a { font-size: 14px; color: #666; text-decoration: none; cursor: pointer; transition: color 0.2s; }
+    .nav-links a:hover { color: #1a1a1a; }
+    .lang-btn {
+      font-size: 13px; padding: 6px 14px;
+      border: 1px solid #ddd; background: transparent;
+      color: #666; border-radius: 8px; cursor: pointer; transition: all 0.2s;
+    }
+    .lang-btn:hover { background: #f0f0ee; }
+
+    /* HERO */
+    .hero {
+      min-height: 380px;
+      display: flex;
+      align-items: center;
+      gap: 3rem;
+      padding: 4rem 2rem;
+      max-width: 900px;
+      margin: 0 auto;
+    }
+    .hero-avatar {
+      width: 110px; height: 110px; border-radius: 50%;
+      background: #E1F5EE; display: flex; align-items: center;
+      justify-content: center; font-size: 38px; font-weight: 600;
+      color: #0F6E56; flex-shrink: 0; border: 1px solid #9FE1CB;
+    }
+    .hero-text h1 { font-size: 32px; font-weight: 600; margin-bottom: 8px; }
+    .hero-text .role { font-size: 16px; color: #1D9E75; margin-bottom: 14px; font-weight: 500; }
+    .hero-text p { font-size: 15px; color: #555; line-height: 1.7; margin-bottom: 20px; max-width: 480px; }
+    .btn-primary {
+      padding: 10px 22px; background: #1D9E75; color: white;
+      border: none; border-radius: 8px; font-size: 14px;
+      cursor: pointer; transition: background 0.2s; font-weight: 500; margin-right: 10px;
+    }
+    .btn-primary:hover { background: #0F6E56; }
+    .btn-outline {
+      padding: 10px 22px; background: transparent;
+      border: 1px solid #ccc; color: #555;
+      border-radius: 8px; font-size: 14px; cursor: pointer; transition: all 0.2s;
+    }
+    .btn-outline:hover { background: #f0f0ee; }
+
+    /* SECTIONS */
+    .section-wrapper { max-width: 900px; margin: 0 auto; padding: 4rem 2rem; }
+    .section-label { font-size: 12px; color: #1D9E75; font-weight: 600; letter-spacing: 0.08em; text-transform: uppercase; margin-bottom: 8px; }
+    .section-title { font-size: 24px; font-weight: 600; margin-bottom: 24px; }
+    .divider { border: none; border-top: 1px solid #e8e8e4; }
+
+    /* ABOUT */
+    .about-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+    .about-card {
+      background: #fff; border: 1px solid #e8e8e4;
+      border-radius: 12px; padding: 1.2rem 1.4rem;
+    }
+    .about-card .icon { font-size: 20px; margin-bottom: 10px; }
+    .about-card h3 { font-size: 15px; font-weight: 600; margin-bottom: 6px; }
+    .about-card p { font-size: 13px; color: #666; line-height: 1.6; }
+    .skills-list { display: flex; flex-wrap: wrap; gap: 10px; }
+    .skill-tag { padding: 6px 14px; border-radius: 8px; font-size: 13px; font-weight: 500; }
+    .skill-tag.green { background: #E1F5EE; color: #0F6E56; }
+    .skill-tag.blue  { background: #E6F1FB; color: #185FA5; }
+    .skill-tag.amber { background: #FAEEDA; color: #854F0B; }
+
+    /* SERVICES */
+    .services-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 14px; }
+    .service-card {
+      background: #fff; border: 1px solid #e8e8e4;
+      border-radius: 12px; padding: 1.3rem; transition: border-color 0.2s;
+    }
+    .service-card:hover { border-color: #aaa; }
+    .service-icon { width: 40px; height: 40px; border-radius: 8px; display: flex; align-items: center; justify-content: center; font-size: 18px; margin-bottom: 12px; }
+    .service-card h3 { font-size: 14px; font-weight: 600; margin-bottom: 6px; }
+    .service-card p  { font-size: 13px; color: #666; line-height: 1.6; }
+
+    /* CONTACT */
+    .contact-box {
+      background: #fff; border: 1px solid #e8e8e4;
+      border-radius: 12px; padding: 2rem 2.5rem; text-align: center;
+    }
+    .contact-box h2 { font-size: 22px; font-weight: 600; margin-bottom: 10px; }
+    .contact-box p  { font-size: 15px; color: #555; margin-bottom: 1.5rem; }
+    .contact-links  { display: flex; justify-content: center; gap: 14px; flex-wrap: wrap; }
+    .contact-link {
+      padding: 9px 20px; border: 1px solid #ccc;
+      border-radius: 8px; font-size: 13px; color: #555;
+      text-decoration: none; cursor: pointer; transition: all 0.2s; background: transparent;
+    }
+    .contact-link:hover { background: #f0f0ee; color: #1a1a1a; }
+
+    /* FOOTER */
+    footer {
+      border-top: 1px solid #e8e8e4; padding: 1.5rem 2rem;
+      text-align: center; font-size: 13px; color: #888; background: #fff;
+    }
+
+    /* RTL support */
+    [dir="rtl"] .btn-primary { margin-right: 0; margin-left: 10px; }
+  </style>
+</head>
+<body id="app">
+
+<!-- ======= NAV ======= -->
+<nav>
+  <div class="logo" id="logo">My<span>Portfolio</span></div>
+  <ul class="nav-links" id="navLinks">
+    <li><a href="#about">About</a></li>
+    <li><a href="#services">Services</a></li>
+    <li><a href="#contact">Contact</a></li>
+  </ul>
+  <button class="lang-btn" onclick="toggleLang()" id="langBtn">العربية</button>
+</nav>
+
+<!-- ======= HERO ======= -->
+<div class="hero">
+  <div class="hero-avatar" id="avatar">M</div>
+  <div class="hero-text">
+    <h1 id="heroName">Mohamed Ahmed</h1>
+    <div class="role" id="heroRole">Python Developer & Web Designer</div>
+    <p id="heroDesc">I build modern websites and web applications with a focus on clean design and great user experience.</p>
+    <div>
+      <button class="btn-primary" id="btnHire">Hire Me</button>
+      <button class="btn-outline" id="btnWork">View My Work</button>
+    </div>
+  </div>
+</div>
+
+<hr class="divider">
+
+<!-- ======= ABOUT ======= -->
+<div class="section-wrapper" id="about">
+  <div class="section-label" id="labelAbout">About</div>
+  <div class="section-title" id="titleAbout">Who am I?</div>
+  <div class="about-grid">
+    <div class="about-card">
+      <div class="icon">🎓</div>
+      <h3 id="eduTitle">Education</h3>
+      <p id="eduDesc">Computer Science graduate with a passion for continuous learning and development.</p>
+    </div>
+    <div class="about-card">
+      <div class="icon">💼</div>
+      <h3 id="expTitle">Experience</h3>
+      <p id="expDesc">3+ years building websites and digital products for clients across various industries.</p>
+    </div>
+    <div class="about-card" style="grid-column: span 2;">
+      <div class="icon">⚙️</div>
+      <h3 id="skillsTitle" style="margin-bottom:12px;">Skills</h3>
+      <div class="skills-list">
+        <span class="skill-tag green">Python</span>
+        <span class="skill-tag green">Flask</span>
+        <span class="skill-tag blue">HTML & CSS</span>
+        <span class="skill-tag blue">JavaScript</span>
+        <span class="skill-tag amber">Figma</span>
+        <span class="skill-tag amber">UI/UX Design</span>
+      </div>
+    </div>
+  </div>
+</div>
+
+<hr class="divider">
+
+<!-- ======= SERVICES ======= -->
+<div class="section-wrapper" id="services">
+  <div class="section-label" id="labelServices">Services</div>
+  <div class="section-title" id="titleServices">What I offer</div>
+  <div class="services-grid">
+    <div class="service-card">
+      <div class="service-icon" style="background:#E1F5EE;">🌐</div>
+      <h3 id="s1t">Web Development</h3>
+      <p id="s1d">Building fast, responsive websites using modern tools and best practices.</p>
+    </div>
+    <div class="service-card">
+      <div class="service-icon" style="background:#E6F1FB;">🎨</div>
+      <h3 id="s2t">UI/UX Design</h3>
+      <p id="s2d">Designing clean and intuitive interfaces that users love to interact with.</p>
+    </div>
+    <div class="service-card">
+      <div class="service-icon" style="background:#FAEEDA;">🐍</div>
+      <h3 id="s3t">Python Solutions</h3>
+      <p id="s3d">Automation, data scripts, and backend solutions built with Python.</p>
+    </div>
+  </div>
+</div>
+
+<hr class="divider">
+
+<!-- ======= CONTACT ======= -->
+<div class="section-wrapper" id="contact">
+  <div class="contact-box">
+    <h2 id="contactTitle">Let's work together</h2>
+    <p id="contactDesc">Have a project in mind? I'd love to hear about it.</p>
+    <div class="contact-links">
+      <!-- 📝 غير الإيميل وروابط السوشيال ميديا هنا -->
+      <a class="contact-link" href="mailto:email@example.com" id="emailLink">📧 email@example.com</a>
+      <a class="contact-link" href="https://linkedin.com" target="_blank" id="linkedinLink">LinkedIn</a>
+      <a class="contact-link" href="https://github.com" target="_blank" id="githubLink">GitHub</a>
+    </div>
+  </div>
+</div>
+
+<!-- ======= FOOTER ======= -->
+<footer id="footerText">© 2025 Mohamed Ahmed — All rights reserved</footer>
+
+<!-- ======= JAVASCRIPT - تغيير اللغة ======= -->
+<script>
+  let isAr = false;
+
+  // 📝 كل النصوص بالعربي والإنجليزي هنا - غيّرها بمعلوماتك
+  const content = {
+    en: {
+      logo: 'My<span style="color:#1D9E75">Portfolio</span>',
+      nav: ['About', 'Services', 'Contact'],
+      langBtn: 'العربية',
+      avatar: 'M',
+      heroName: 'Mohamed Ahmed',
+      heroRole: 'Python Developer & Web Designer',
+      heroDesc: 'I build modern websites and web applications with a focus on clean design and great user experience.',
+      btnHire: 'Hire Me', btnWork: 'View My Work',
+      labelAbout: 'About', titleAbout: 'Who am I?',
+      eduTitle: 'Education', eduDesc: 'Computer Science graduate with a passion for continuous learning.',
+      expTitle: 'Experience', expDesc: '3+ years building websites and digital products for clients.',
+      skillsTitle: 'Skills',
+      labelServices: 'Services', titleServices: 'What I offer',
+      s1t: 'Web Development', s1d: 'Building fast, responsive websites using modern tools.',
+      s2t: 'UI/UX Design', s2d: 'Designing clean and intuitive interfaces users love.',
+      s3t: 'Python Solutions', s3d: 'Automation, data scripts, and backend solutions with Python.',
+      contactTitle: "Let's work together",
+      contactDesc: "Have a project in mind? I'd love to hear about it.",
+      emailLink: '📧 email@example.com',
+      linkedinLink: 'LinkedIn', githubLink: 'GitHub',
+      footer: '© 2025 Mohamed Ahmed — All rights reserved',
+      dir: 'ltr'
+    },
+    ar: {
+      logo: 'أعمالي<span style="color:#1D9E75"> معرض</span>',
+      nav: ['عني', 'خدماتي', 'تواصل'],
+      langBtn: 'English',
+      avatar: 'م',
+      heroName: 'محمد أحمد',
+      heroRole: 'مطور Python ومصمم مواقع',
+      heroDesc: 'أبني مواقع وتطبيقات ويب حديثة مع التركيز على التصميم الأنيق وتجربة المستخدم الممتازة.',
+      btnHire: 'تواصل معي', btnWork: 'شوف شغلي',
+      labelAbout: 'عني', titleAbout: 'من أنا؟',
+      eduTitle: 'التعليم', eduDesc: 'خريج علوم حاسب مع شغف مستمر بالتعلم والتطوير.',
+      expTitle: 'الخبرة', expDesc: 'أكتر من 3 سنين في بناء مواقع ومنتجات رقمية لعملاء.',
+      skillsTitle: 'المهارات',
+      labelServices: 'خدماتي', titleServices: 'إيه اللي بقدمه',
+      s1t: 'تطوير الويب', s1d: 'بناء مواقع سريعة ومتجاوبة باستخدام أحدث الأدوات.',
+      s2t: 'تصميم UI/UX', s2d: 'تصميم واجهات نظيفة وسهلة الاستخدام يحبها المستخدمين.',
+      s3t: 'حلول Python', s3d: 'أتمتة، سكريبتات بيانات، وحلول backend باستخدام Python.',
+      contactTitle: 'يلا نشتغل مع بعض',
+      contactDesc: 'عندك مشروع في دماغك؟ يسعدني أسمع عنه.',
+      emailLink: '📧 email@example.com',
+      linkedinLink: 'LinkedIn', githubLink: 'GitHub',
+      footer: '© 2025 محمد أحمد — جميع الحقوق محفوظة',
+      dir: 'rtl'
+    }
+  };
+
+  function applyLang(lang) {
+    const c = content[lang];
+    document.getElementById('app').setAttribute('dir', c.dir);
+    document.getElementById('logo').innerHTML = c.logo;
+    const links = document.querySelectorAll('#navLinks li a');
+    c.nav.forEach((t, i) => { if (links[i]) links[i].textContent = t; });
+    document.getElementById('langBtn').textContent = c.langBtn;
+    document.getElementById('avatar').textContent = c.avatar;
+    document.getElementById('heroName').textContent = c.heroName;
+    document.getElementById('heroRole').textContent = c.heroRole;
+    document.getElementById('heroDesc').textContent = c.heroDesc;
+    document.getElementById('btnHire').textContent = c.btnHire;
+    document.getElementById('btnWork').textContent = c.btnWork;
+    document.getElementById('labelAbout').textContent = c.labelAbout;
+    document.getElementById('titleAbout').textContent = c.titleAbout;
+    document.getElementById('eduTitle').textContent = c.eduTitle;
+    document.getElementById('eduDesc').textContent = c.eduDesc;
+    document.getElementById('expTitle').textContent = c.expTitle;
+    document.getElementById('expDesc').textContent = c.expDesc;
+    document.getElementById('skillsTitle').textContent = c.skillsTitle;
+    document.getElementById('labelServices').textContent = c.labelServices;
+    document.getElementById('titleServices').textContent = c.titleServices;
+    document.getElementById('s1t').textContent = c.s1t; document.getElementById('s1d').textContent = c.s1d;
+    document.getElementById('s2t').textContent = c.s2t; document.getElementById('s2d').textContent = c.s2d;
+    document.getElementById('s3t').textContent = c.s3t; document.getElementById('s3d').textContent = c.s3d;
+    document.getElementById('contactTitle').textContent = c.contactTitle;
+    document.getElementById('contactDesc').textContent = c.contactDesc;
+    document.getElementById('emailLink').textContent = c.emailLink;
+    document.getElementById('linkedinLink').textContent = c.linkedinLink;
+    document.getElementById('githubLink').textContent = c.githubLink;
+    document.getElementById('footerText').textContent = c.footer;
+  }
+
+  function toggleLang() {
+    isAr = !isAr;
+    applyLang(isAr ? 'ar' : 'en');
+  }
+</script>
+
+</body>
+</html>
